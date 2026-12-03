@@ -36,11 +36,13 @@
       ]
     },
     "Laboratorio": {
-      title: "Laboratorio · endpoints compartidos",
+      title: "Laboratorio · implementación y QA",
       paragraphs: [
-        "2/20 rutas registradas como lecturas nativas .NET: GET /api/laboratorio/bandeja y GET /api/laboratorio/ordenes/{orden_id}.",
-        "La bandeja se utiliza desde Informes de pacientes; el detalle devuelve orden, tubos, pruebas, rechazos, eventos, resumen y permisos.",
-        "No se migraron las escrituras, validación, resultados ni todo Laboratorio. Compilación y pruebas integradas aún pendientes."
+        "Implementación .NET 10: 20/20 rutas activas de Flask implementadas y compiladas. Los checks de Laboratorio reflejan implementación. Una selección guardada manualmente conserva su valor.",
+        "QA: 20/20 rutas verificadas por HTTP en memoria (registro, acceso anónimo y token vencido). Los contratos de versión y las dos rutas retiradas de tubos pasaron el QA HTTP completo. Quedan 17 rutas con QA de datos sintéticos pendiente.",
+        "PostgreSQL de PetData: se comprobó el esquema de 34 tablas y se validaron 36 planes SQL en modo de solo lectura. Falta ejecutar con datos sintéticos la suite de permisos por centro, revocación, transacciones, concurrencia, reglas e informes.",
+        "Las dos rutas antiguas de tubos mantienen HTTP 410 y la referencia a Tracking. La bandeja .NET se limita a consultar. Las selecciones inválidas de validación se rechazan explícitamente y los errores internos usan mensajes seguros.",
+        "Commit PetData: 9c457f55d98db152a6abaa4ff53c932db9b7758a en codex/backend-dotnet-0.0.1."
       ]
     },
     "Informes y reportes": {
@@ -127,10 +129,13 @@
     ]
   },
   "Laboratorio": {
-    "title": "Bandeja y detalle",
-    "paragraphs": [
-      "Se conservan bandeja y detalle de orden. Las nuevas funciones de Órdenes, tracking y etiquetas son módulos relacionados pero no equivalen a todos los endpoints de Laboratorio.",
-      "Resultados, validación, eventos y búsqueda deben probarse individualmente."
+    title: "Laboratorio · implementación y QA",
+    paragraphs: [
+      "Implementación .NET 10: 20/20 rutas activas de Flask implementadas y compiladas. Los checks de Laboratorio reflejan implementación. Una selección guardada manualmente conserva su valor.",
+      "QA: 20/20 rutas verificadas por HTTP en memoria (registro, acceso anónimo y token vencido). Los contratos de versión y las dos rutas retiradas de tubos pasaron el QA HTTP completo. Quedan 17 rutas con QA de datos sintéticos pendiente.",
+      "PostgreSQL de PetData: se comprobó el esquema de 34 tablas y se validaron 36 planes SQL en modo de solo lectura. Falta ejecutar con datos sintéticos la suite de permisos por centro, revocación, transacciones, concurrencia, reglas e informes.",
+      "Las dos rutas antiguas de tubos mantienen HTTP 410 y la referencia a Tracking. La bandeja .NET se limita a consultar. Las selecciones inválidas de validación se rechazan explícitamente y los errores internos usan mensajes seguros.",
+      "Commit PetData: 9c457f55d98db152a6abaa4ff53c932db9b7758a en codex/backend-dotnet-0.0.1."
     ]
   },
   "Pacientes y ficha clínica": {
@@ -286,6 +291,8 @@
     SISTEMA_QA_BASICO_IDS.forEach(id => { done[id] = true; });
     COBERTURA_MODULOS_V1.forEach(id=>{done[id]=true;});
     COBERTURA_DICIEMBRE_20261203.forEach(id=>{done[id]=true;});
+    const laboratorio = ["ep-154","ep-155","ep-156","ep-157","ep-158","ep-159","ep-160","ep-161","ep-162","ep-163","ep-164","ep-165","ep-166","ep-167","ep-168","ep-169","ep-170","ep-171","ep-172","ep-173"];
+    laboratorio.forEach(id => { done[id] = true; });
     return { done, updatedAt: null };
   }
 
