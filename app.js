@@ -42,7 +42,7 @@
         "QA: 20/20 rutas verificadas por HTTP en memoria (registro, acceso anónimo y token vencido). Los contratos de versión y las dos rutas retiradas de tubos pasaron el QA HTTP completo. Quedan 17 rutas con QA de datos sintéticos pendiente.",
         "PostgreSQL de PetData: se comprobó el esquema de 34 tablas y se validaron 36 planes SQL en modo de solo lectura. Falta ejecutar con datos sintéticos la suite de permisos por centro, revocación, transacciones, concurrencia, reglas e informes.",
         "Las dos rutas antiguas de tubos mantienen HTTP 410 y la referencia a Tracking. La bandeja .NET se limita a consultar. Una validación masiva con IDs inválidos o prestaciones no disponibles se rechaza íntegra (sin validar parcialmente). La suite incorporó una regresión de este escenario.",
-        "Commit PetData más reciente: 94c315fe3001530b9a983f4d3719f70385020635 (rama codex/backend-dotnet-0.0.1). Se corrigieron las aserciones estructurales obsoletas y el chequeo de bloqueo PostgreSQL para impresión; las pruebas HTTP de Laboratorio quedaron incorporadas al CI. La compilación de este commit aún debe comprobarse en GitHub Actions; el QA PostgreSQL aislado y la paridad clínica siguen pendientes."
+        "Laboratorio: 100 % de implementación (20/20), cierre de esta etapa por decisión del responsable. Commit 84e90b5b94bf780675067c9b2de1ebd5186fe682: búsqueda y vista Todas permiten consultar órdenes sin recepción, manteniendo bloqueos clínicos. QA integral PostgreSQL y error 503 de Buffer Connect siguen pendientes; el porcentaje no certifica producción."
       ]
     },
     "Informes y reportes": {
@@ -135,7 +135,7 @@
       "QA: 20/20 rutas verificadas por HTTP en memoria (registro, acceso anónimo y token vencido). Los contratos de versión y las dos rutas retiradas de tubos pasaron el QA HTTP completo. Quedan 17 rutas con QA de datos sintéticos pendiente.",
       "PostgreSQL de PetData: se comprobó el esquema de 34 tablas y se validaron 36 planes SQL en modo de solo lectura. Falta ejecutar con datos sintéticos la suite de permisos por centro, revocación, transacciones, concurrencia, reglas e informes.",
       "Las dos rutas antiguas de tubos mantienen HTTP 410 y la referencia a Tracking. La bandeja .NET se limita a consultar. Una validación masiva con IDs inválidos o prestaciones no disponibles se rechaza íntegra (sin validar parcialmente). La suite incorporó una regresión de este escenario.",
-      "Commit PetData más reciente: 94c315fe3001530b9a983f4d3719f70385020635 (rama codex/backend-dotnet-0.0.1). Se corrigieron las aserciones estructurales obsoletas y el chequeo de bloqueo PostgreSQL para impresión; las pruebas HTTP de Laboratorio quedaron incorporadas al CI. La compilación de este commit aún debe comprobarse en GitHub Actions; el QA PostgreSQL aislado y la paridad clínica siguen pendientes."
+      "Laboratorio: 100 % de implementación (20/20), cierre de esta etapa por decisión del responsable. Commit 84e90b5b94bf780675067c9b2de1ebd5186fe682: búsqueda y vista Todas permiten consultar órdenes sin recepción, manteniendo bloqueos clínicos. QA integral PostgreSQL y error 503 de Buffer Connect siguen pendientes; el porcentaje no certifica producción."
     ]
   },
   "Pacientes y ficha clínica": {
@@ -296,10 +296,19 @@
     return { done, updatedAt: null };
   }
 
+  function migrarLaboratorioPublicado(estado) {
+    if ((estado.laboratorioPublicacionVersion || 0) >= 1) return estado;
+    const grupo = DATA.groups.find(g => g.name === "Laboratorio");
+    if (grupo) grupo.subgroups.forEach(sub => sub.endpoints.forEach(ep => { estado.done[ep.id] = true; }));
+    estado.laboratorioPublicacionVersion = 1;
+    try { localStorage.setItem(KEY, JSON.stringify(estado)); } catch {}
+    return estado;
+  }
+
   function loadSavedState() {
     const migrarPublicaciones = estado =>
-      migrarAvanceDiciembre(migrarCoberturaModulos(migrarSistemaPublicado(
-        migrarDashboardPublicado(migrarAgendaPublicada(estado)))));
+      migrarLaboratorioPublicado(migrarAvanceDiciembre(migrarCoberturaModulos(migrarSistemaPublicado(
+        migrarDashboardPublicado(migrarAgendaPublicada(estado))))));
     try {
       const raw = localStorage.getItem(KEY);
       if (!raw) return migrarPublicaciones(defaultState());
