@@ -61,6 +61,102 @@
       ]
     }
   };
+  // Auditoría de fuentes: PetData commit 15c1db5 (2026-12-03), corte anterior 33a988d.
+  const NOTAS_REVISION_20261203 = {
+  "Órdenes y rechazos": {
+    "title": "Nueva implementación transaccional de Órdenes y rechazos",
+    "paragraphs": [
+      "Se registraron CRUD y transiciones de órdenes, folios, pruebas, publicación, bandejas, histórico y rechazos. Hay un PATCH de estado de tubo que aún devuelve una respuesta provisional: no lo marcamos como terminado.",
+      "No equivale a paridad clínica certificada: probar transacciones, folios, tubos, rechazo y permisos con PostgreSQL real."
+    ]
+  },
+  "Tracking / Trazabilidad": {
+    "title": "Tracking y rechazo de muestras",
+    "paragraphs": [
+      "Se incorporaron consultas de tracking, escaneo, eventos, puntos de control y gestión de rechazos; las operaciones específicas se documentan por endpoint.",
+      "Revisar lógica de workflow, integración con Órdenes y simulaciones de escaneo antes de cierre funcional."
+    ]
+  },
+  "Conexiones / Integraciones": {
+    "title": "HOST y flujos de integración",
+    "paragraphs": [
+      "Se incorporaron módulos de HOST, configuraciones, mapeos, demográficos, bandeja de integración, formato de mensajes y runtime en Configuracion/Automatizacion/Hosts.",
+      "La presencia del código no prueba integración funcional con analizadores, ACK/NAK, retención, drivers ni todos los protocolos."
+    ]
+  },
+  "Etiquetado / Impresión": {
+    "title": "Etiquetado y dispositivos",
+    "paragraphs": [
+      "Se incorporaron controladores de impresoras, formatos clásicos y V2, diseño, cola y acciones de impresión clínica en Configuracion/Automatizacion/Etiquetado.",
+      "Pendiente probar hardware/servicio Windows, selección, conexión, doble impresión y respuesta de endpoints contra Python."
+    ]
+  },
+  "Configuración laboratorio": {
+    "title": "Catálogos, pruebas y motor de reglas",
+    "paragraphs": [
+      "Nuevos archivos de pruebas, perfiles, jerarquía de laboratorio, demográficos, seguimiento y el servicio Petdata.EngineRules con puerto interno 15010.",
+      "El servicio externo exige arranque conjunto y QA; pruebas, perfiles, estadísticas y validaciones clínico-operacionales necesitan comparación real."
+    ]
+  },
+  "Configuración general": {
+    "title": "Usuarios, perfiles y administración",
+    "paragraphs": [
+      "La reorganización actual ubica Usuarios y Perfiles dentro de Configuracion/Sistema; endpoints de administración, centros y ajustes generales existen como rutas nativas.",
+      "No confundir cobertura de API con QA de permisos, UI y aislamiento por centro."
+    ]
+  },
+  "Informes y reportes": {
+    "title": "Informes, editor y reportes",
+    "paragraphs": [
+      "El editor de formatos, datos clínicos, render efímero EngineInforme, cola y 10 endpoints de estadísticas/reportes están implementados en .NET.",
+      "Pendiente QA de edición completa, PDF/Chromium, firmas, exportación Excel, worker y paridad con Python."
+    ]
+  },
+  "Agenda": {
+    "title": "Agenda: revisión tras reorganización",
+    "paragraphs": [
+      "Se mantiene el seguimiento previo de 47/50 métodos como corte documental. El commit del 3 de diciembre reorganiza configuración y consultas; no demuestra que los tres endpoints de recepción hayan quedado cerrados.",
+      "Comprobar recibir POST/PATCH y confirmar-ingreso POST, evitar cierre falso de Agenda."
+    ]
+  },
+  "System Config": {
+    "title": "Configuración de sistema",
+    "paragraphs": [
+      "El módulo sigue declarado; conserva la validación previa documentada de 2 de 9 endpoints con QA básico.",
+      "Faltan pruebas de paridad de los otros siete y control de privilegios."
+    ]
+  },
+  "Laboratorio": {
+    "title": "Bandeja y detalle",
+    "paragraphs": [
+      "Se conservan bandeja y detalle de orden. Las nuevas funciones de Órdenes, tracking y etiquetas son módulos relacionados pero no equivalen a todos los endpoints de Laboratorio.",
+      "Resultados, validación, eventos y búsqueda deben probarse individualmente."
+    ]
+  },
+  "Pacientes y ficha clínica": {
+    "title": "Pacientes y ficha clínica",
+    "paragraphs": [
+      "Se conservan 23 rutas de Pacientes y Ficha Clínica y se añadieron lecturas de ficha de orden y reorganización de configuración.",
+      "Cobertura de código, falta certificación de flujo paciente → ficha → orden."
+    ]
+  },
+  "Dashboard": {
+    "title": "Dashboard cerrado por decisión del responsable",
+    "paragraphs": [
+      "El seguimiento conserva 6/6 GET marcados. La reorganización no justifica cambiar su cierre declarado.",
+      "No representa auditoría independiente de producción."
+    ]
+  },
+  "Autenticación": {
+    "title": "Autenticación",
+    "paragraphs": [
+      "Login, refresh y logout siguen implementados en ASP.NET Core con comprobación de sesión contra PostgreSQL.",
+      "Mantener QA de expiraciones y revocación en cambios de permisos."
+    ]
+  }
+};
+  Object.assign(GROUP_NOTES, NOTAS_REVISION_20261203);
+
   let previousNoteFocus = null;
 
   function openNote(groupName) {
@@ -159,6 +255,22 @@
     return estado;
   }
 
+  // Cobertura conservadora de rutas .NET registradas, corte de GitHub 2026-12-03.
+  // DONE significa que hay implementación localizable: NO es QA ni paridad certificada.
+  // Se conserva el inventario histórico de 504 contratos sin inventar nuevos porcentajes.
+  const COBERTURA_DICIEMBRE_20261203 = ["ep-106","ep-108","ep-109","ep-110","ep-111","ep-112","ep-113","ep-114","ep-115","ep-116","ep-117","ep-118","ep-119","ep-120","ep-121","ep-122","ep-123","ep-124","ep-125","ep-126","ep-127","ep-128","ep-129","ep-130","ep-131","ep-132","ep-141","ep-144","ep-145","ep-146","ep-147","ep-148","ep-149","ep-150","ep-152","ep-153","ep-174","ep-175","ep-176","ep-177","ep-178","ep-179","ep-180","ep-181","ep-182","ep-185","ep-186","ep-187","ep-188","ep-189","ep-190","ep-191","ep-192","ep-193","ep-194","ep-195","ep-196","ep-197","ep-198","ep-199","ep-200","ep-201","ep-202","ep-203","ep-204","ep-205","ep-206","ep-207","ep-208","ep-209","ep-210","ep-211","ep-212","ep-213","ep-214","ep-215","ep-216","ep-223","ep-224","ep-225","ep-226","ep-227","ep-228","ep-229","ep-230","ep-231","ep-232","ep-233","ep-234","ep-235","ep-236","ep-237","ep-238","ep-239","ep-240","ep-241","ep-242","ep-243","ep-244","ep-245","ep-246","ep-247","ep-248","ep-249","ep-250","ep-251","ep-252","ep-253","ep-254","ep-255","ep-256","ep-257","ep-258","ep-259","ep-260","ep-261","ep-262","ep-263","ep-264","ep-265","ep-266","ep-267","ep-268","ep-269","ep-270","ep-271","ep-272","ep-273","ep-274","ep-275","ep-276","ep-277","ep-278","ep-279","ep-280","ep-281","ep-282","ep-283","ep-284","ep-285","ep-286","ep-287","ep-288","ep-289","ep-290","ep-291","ep-292","ep-293","ep-294","ep-295","ep-296","ep-297","ep-307","ep-308","ep-309","ep-310","ep-311","ep-312","ep-313","ep-314","ep-315","ep-323","ep-324","ep-325","ep-326","ep-327","ep-328","ep-329","ep-330","ep-331","ep-332","ep-333","ep-334","ep-335","ep-336","ep-337","ep-338","ep-339","ep-340","ep-341","ep-342","ep-343","ep-344","ep-345","ep-346","ep-347","ep-348","ep-364","ep-365","ep-366","ep-367","ep-368","ep-369","ep-370","ep-371","ep-372","ep-373","ep-374","ep-375","ep-376","ep-377","ep-378","ep-379","ep-380","ep-381","ep-384","ep-385","ep-399","ep-400","ep-401","ep-402","ep-403","ep-404","ep-422","ep-443","ep-449","ep-450","ep-459","ep-460","ep-461","ep-462","ep-463","ep-464","ep-465","ep-466","ep-467","ep-468","ep-469","ep-470","ep-471","ep-472","ep-474","ep-475","ep-476","ep-477","ep-478","ep-479","ep-480","ep-481","ep-482","ep-483","ep-484","ep-485","ep-486","ep-487","ep-488","ep-489","ep-490","ep-491","ep-492","ep-493","ep-494"];
+  const COBERTURA_DICIEMBRE_VERSION = 1;
+  function migrarAvanceDiciembre(estado) {
+    if ((estado.coberturaDiciembreVersion || 0) >= COBERTURA_DICIEMBRE_VERSION) return estado;
+    // Nunca pisar un check que ya haya establecido el usuario.
+    COBERTURA_DICIEMBRE_20261203.forEach(id => {
+      if (!Object.prototype.hasOwnProperty.call(estado.done,id)) estado.done[id] = true;
+    });
+    estado.coberturaDiciembreVersion = COBERTURA_DICIEMBRE_VERSION;
+    try { localStorage.setItem(KEY,JSON.stringify(estado)); } catch {}
+    return estado;
+  }
+
   function defaultState() {
     const done = {};
     const auth = DATA.groups.find(g => g.name === "Autenticación");
@@ -173,13 +285,14 @@
     }));
     SISTEMA_QA_BASICO_IDS.forEach(id => { done[id] = true; });
     COBERTURA_MODULOS_V1.forEach(id=>{done[id]=true;});
+    COBERTURA_DICIEMBRE_20261203.forEach(id=>{done[id]=true;});
     return { done, updatedAt: null };
   }
 
   function loadSavedState() {
     const migrarPublicaciones = estado =>
-      migrarCoberturaModulos(migrarSistemaPublicado(
-        migrarDashboardPublicado(migrarAgendaPublicada(estado))));
+      migrarAvanceDiciembre(migrarCoberturaModulos(migrarSistemaPublicado(
+        migrarDashboardPublicado(migrarAgendaPublicada(estado)))));
     try {
       const raw = localStorage.getItem(KEY);
       if (!raw) return migrarPublicaciones(defaultState());
