@@ -41,8 +41,8 @@
         "Implementación .NET 10: 20/20 rutas activas de Flask implementadas y compiladas. Los checks de Laboratorio reflejan implementación. Una selección guardada manualmente conserva su valor.",
         "QA: 20/20 rutas verificadas por HTTP en memoria (registro, acceso anónimo y token vencido). Los contratos de versión y las dos rutas retiradas de tubos pasaron el QA HTTP completo. Quedan 17 rutas con QA de datos sintéticos pendiente.",
         "PostgreSQL de PetData: se comprobó el esquema de 34 tablas y se validaron 36 planes SQL en modo de solo lectura. Falta ejecutar con datos sintéticos la suite de permisos por centro, revocación, transacciones, concurrencia, reglas e informes.",
-        "Las dos rutas antiguas de tubos mantienen HTTP 410 y la referencia a Tracking. La bandeja .NET se limita a consultar. Las selecciones inválidas de validación se rechazan explícitamente y los errores internos usan mensajes seguros.",
-        "Commit PetData: 9c457f55d98db152a6abaa4ff53c932db9b7758a en codex/backend-dotnet-0.0.1."
+        "Las dos rutas antiguas de tubos mantienen HTTP 410 y la referencia a Tracking. La bandeja .NET se limita a consultar. Una validación masiva con IDs inválidos o prestaciones no disponibles se rechaza íntegra (sin validar parcialmente). La suite incorporó una regresión de este escenario.",
+        "Commit PetData revisado: 74a8d696874d65f0021d445b66502dfda7716b02 (rama codex/backend-dotnet-0.0.1). CI anterior falló por tres aserciones estructurales obsoletas; quedaron actualizadas y las pruebas HTTP de Laboratorio se añadieron al workflow. No se declara QA PostgreSQL aprobado hasta ejecutar la suite aislada."
       ]
     },
     "Informes y reportes": {
@@ -134,8 +134,8 @@
       "Implementación .NET 10: 20/20 rutas activas de Flask implementadas y compiladas. Los checks de Laboratorio reflejan implementación. Una selección guardada manualmente conserva su valor.",
       "QA: 20/20 rutas verificadas por HTTP en memoria (registro, acceso anónimo y token vencido). Los contratos de versión y las dos rutas retiradas de tubos pasaron el QA HTTP completo. Quedan 17 rutas con QA de datos sintéticos pendiente.",
       "PostgreSQL de PetData: se comprobó el esquema de 34 tablas y se validaron 36 planes SQL en modo de solo lectura. Falta ejecutar con datos sintéticos la suite de permisos por centro, revocación, transacciones, concurrencia, reglas e informes.",
-      "Las dos rutas antiguas de tubos mantienen HTTP 410 y la referencia a Tracking. La bandeja .NET se limita a consultar. Las selecciones inválidas de validación se rechazan explícitamente y los errores internos usan mensajes seguros.",
-      "Commit PetData: 9c457f55d98db152a6abaa4ff53c932db9b7758a en codex/backend-dotnet-0.0.1."
+      "Las dos rutas antiguas de tubos mantienen HTTP 410 y la referencia a Tracking. La bandeja .NET se limita a consultar. Una validación masiva con IDs inválidos o prestaciones no disponibles se rechaza íntegra (sin validar parcialmente). La suite incorporó una regresión de este escenario.",
+      "Commit PetData revisado: 74a8d696874d65f0021d445b66502dfda7716b02 (rama codex/backend-dotnet-0.0.1). CI anterior falló por tres aserciones estructurales obsoletas; quedaron actualizadas y las pruebas HTTP de Laboratorio se añadieron al workflow. No se declara QA PostgreSQL aprobado hasta ejecutar la suite aislada."
     ]
   },
   "Pacientes y ficha clínica": {
