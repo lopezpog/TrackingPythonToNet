@@ -20,12 +20,12 @@
       ]
     },
     "System Config": {
-      title: "System Config · QA básico",
+      title: "System Config · cobertura y QA",
       paragraphs: [
-        "9 de 9 endpoints registrados en .NET; 2 de 9 comprobados en el QA básico informado.",
+        "9/9 endpoints registrados en .NET (100% de cobertura de código). Se conserva el QA básico informado de 2/9.",
         "Comprobados: GET /api/sistema/current (lectura) y PUT /api/sistema/{config_id} (edición y guardado). La pantalla confirma el guardado y el backend devuelve HTTP 200.",
-        "Pendientes: GET de listado, GET por ID, GET resolve, POST de creación, PATCH de activar, PATCH de desactivar y DELETE lógico.",
-        "Antes del cierre al 100 % deben validarse también permisos root, resolución global/por centro y protección de numeración cuando existen folios emitidos. El QA de pantalla no equivale a la validación de todo el módulo."
+        "Los otros siete contratos están implementados; falta validarlos funcionalmente. Los nueve se comparten con Configuración general, sin duplicar rutas.",
+        "QA pendiente: permisos root, resolución global/por centro, protección de numeración cuando existen folios emitidos y retención. 100% de implementación no equivale a QA aprobado."
       ]
     },
     "Pacientes y ficha clínica": {
@@ -99,15 +99,15 @@
   "Configuración laboratorio": {
     "title": "Catálogos, pruebas y motor de reglas",
     "paragraphs": [
-      "Nuevos archivos de pruebas, perfiles, jerarquía de laboratorio, demográficos, seguimiento y el servicio Petdata.EngineRules con puerto interno 15010.",
-      "El servicio externo exige arranque conjunto y QA; pruebas, perfiles, estadísticas y validaciones clínico-operacionales necesitan comparación real."
+      "114/114 contratos declarados en los 14 subgrupos. Médicos, muestras y grupos reutilizan CatalogosBasicosNativos; imágenes/tubos, perfiles/componentes y catálogo/jerarquía comparten registradores. Demográficos se registra en AtenciónPacientes y diccionario en ConfiguraciónSistema.",
+      "Engine Rules aporta 16 rutas en Petdata.EngineRules a través del gateway local de la API (puerto predeterminado 15010, clave interna). Motivos de rechazo comparte dependencia con Órdenes. No se detectan contratos idénticos adicionales fuera de los tres grupos, salvo los nueve de Sistema repetidos dentro de estos. QA de catálogos, Excel, jerarquía, demográficos, permisos y reglas pendiente. Mapa: Backend .net/docs/CONFIGURACION_GENERAL_LABORATORIO_QA.md; commit 6104ad0. Prueba de 165 contratos únicos en b757e2d."
     ]
   },
   "Configuración general": {
     "title": "Usuarios, perfiles y administración",
     "paragraphs": [
-      "La reorganización actual ubica Usuarios y Perfiles dentro de Configuracion/Sistema; endpoints de administración, centros y ajustes generales existen como rutas nativas.",
-      "No confundir cobertura de API con QA de permisos, UI y aislamiento por centro."
+      "51/51 contratos de código: 6 de Mi perfil incorporados en 6104ad0, además de Usuarios (10), Perfiles/permisos (9), Centros (6), Sistema (9) y Ajustes generales (11). Mi perfil usa identidad de sesión y firmas versionadas AUTOGESTION; conserva administración ADMIN.",
+      "Dependencias: AutorizacionNativa, VerificadorWerkzeug, ClavesUsuarios, FirmasUsuarios y SistemaConfigNativo. Cambio de clave revoca las otras sesiones, conserva la actual; no acepta fallback inseguro de Flask. QA de permisos, UI y aislamiento pendiente. No se modificó Angular."
     ]
   },
   "Informes y reportes": {
@@ -127,8 +127,8 @@
   "System Config": {
     "title": "Configuración de sistema",
     "paragraphs": [
-      "El módulo sigue declarado; conserva la validación previa documentada de 2 de 9 endpoints con QA básico.",
-      "Faltan pruebas de paridad de los otros siete y control de privilegios."
+      "9/9 contratos de implementación; conserva la validación previa documentada de 2/9 con QA básico. SistemaConfigNativo es la única implementación de los nueve contratos compartidos.",
+      "Faltan pruebas de paridad de los otros siete y control de privilegios. Commit b757e2d incorpora comprobación de inventario HTTP; ejecución CI pendiente."
     ]
   },
   "Laboratorio": {
@@ -332,10 +332,22 @@
     return estado;
   }
 
+  function migrarConfiguracionPublicada(estado) {
+    if ((estado.configuracionPublicacionVersion || 0) >= 1) return estado;
+    const grupos = ["System Config", "Configuración general", "Configuración laboratorio"];
+    for (const nombre of grupos) {
+      const grupo = DATA.groups.find(g => g.name === nombre);
+      if (grupo) grupo.subgroups.forEach(sub => sub.endpoints.forEach(ep => { estado.done[ep.id] = true; }));
+    }
+    estado.configuracionPublicacionVersion = 1;
+    try { localStorage.setItem(KEY, JSON.stringify(estado)); } catch {}
+    return estado;
+  }
+
   function loadSavedState() {
     const migrarPublicaciones = estado =>
-      migrarPacientesTrackingPublicado(migrarOrdenesPublicado(migrarLaboratorioPublicado(migrarAvanceDiciembre(migrarCoberturaModulos(migrarSistemaPublicado(
-        migrarDashboardPublicado(migrarAgendaPublicada(estado))))))));
+      migrarConfiguracionPublicada(migrarPacientesTrackingPublicado(migrarOrdenesPublicado(migrarLaboratorioPublicado(migrarAvanceDiciembre(migrarCoberturaModulos(migrarSistemaPublicado(
+        migrarDashboardPublicado(migrarAgendaPublicada(estado)))))))));
     try {
       const raw = localStorage.getItem(KEY);
       if (!raw) return migrarPublicaciones(defaultState());
