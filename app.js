@@ -92,8 +92,8 @@
   "Etiquetado / Impresión": {
     "title": "Etiquetado y dispositivos",
     "paragraphs": [
-      "Se incorporaron controladores de impresoras, formatos clásicos y V2, diseño, cola y acciones de impresión clínica en Configuracion/Automatizacion/Etiquetado.",
-      "Pendiente probar hardware/servicio Windows, selección, conexión, doble impresión y respuesta de endpoints contra Python."
+      "31/31 contratos HTTP registrados, 8 subgrupos. Commit b21c916: GET/PUT de configuración automática explícitos, corrección de enteros JSON (DPI, puerto, copias), prueba de impresora con HTTP 202 y trabajo persistido; el worker actualiza el resultado de la última prueba sin sobrescribir una posterior.",
+      "Dependencias: sesión y centro, OrdenesEtiquetas, Agenda, Tracking, catálogos de conexión y TrabajadorImpresion. Prueba de 31 métodos/rutas, autenticación y entradas incorporada en CI. QA de PostgreSQL y hardware pendiente; TCP_RAW y WINDOWS_SPOOL_RAW/ZPL son los transportes operativos. Worker deshabilitado por defecto para evitar doble impresión durante la migración. No se certifica entrega física. Ver Backend .net/docs/ETIQUETADO_IMPRESION_QA.md."
     ]
   },
   "Configuración laboratorio": {
@@ -344,10 +344,19 @@
     return estado;
   }
 
+  function migrarEtiquetadoPublicado(estado) {
+    if ((estado.etiquetadoPublicacionVersion || 0) >= 1) return estado;
+    const grupo = DATA.groups.find(g => g.name === "Etiquetado / Impresión");
+    if (grupo) grupo.subgroups.forEach(sub => sub.endpoints.forEach(ep => { estado.done[ep.id] = true; }));
+    estado.etiquetadoPublicacionVersion = 1;
+    try { localStorage.setItem(KEY, JSON.stringify(estado)); } catch {}
+    return estado;
+  }
+
   function loadSavedState() {
     const migrarPublicaciones = estado =>
-      migrarConfiguracionPublicada(migrarPacientesTrackingPublicado(migrarOrdenesPublicado(migrarLaboratorioPublicado(migrarAvanceDiciembre(migrarCoberturaModulos(migrarSistemaPublicado(
-        migrarDashboardPublicado(migrarAgendaPublicada(estado)))))))));
+      migrarEtiquetadoPublicado(migrarConfiguracionPublicada(migrarPacientesTrackingPublicado(migrarOrdenesPublicado(migrarLaboratorioPublicado(migrarAvanceDiciembre(migrarCoberturaModulos(migrarSistemaPublicado(
+        migrarDashboardPublicado(migrarAgendaPublicada(estado))))))))));
     try {
       const raw = localStorage.getItem(KEY);
       if (!raw) return migrarPublicaciones(defaultState());
