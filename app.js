@@ -14,7 +14,8 @@
       title: "Dashboard · cierre",
       paragraphs: [
         "100 % — CERRADO (6/6 GET) por decisión del responsable del proyecto.",
-        "Última corrección: eliminación de ruta duplicada en GET /api/dashboard.",
+        "Corrección anterior: eliminación de ruta duplicada en GET /api/dashboard.",
+        "Incidencia confirmada en PostgreSQL: CASA MATRIZ tenía 1 urgencia contabilizada erróneamente por un tubo RECH y prestación RJ; cálculo corregido: 0. Commit 32e9443 incluye migración 20261203_dashboard_excluir_rechazos_pendientes.sql. Aplicación de la vista en datalab y comprobación visual aún no confirmadas.",
         "No equivale a una certificación independiente de pruebas integradas."
       ]
     },
@@ -42,7 +43,7 @@
         "QA: 20/20 rutas verificadas por HTTP en memoria (registro, acceso anónimo y token vencido). Los contratos de versión y las dos rutas retiradas de tubos pasaron el QA HTTP completo. Quedan 17 rutas con QA de datos sintéticos pendiente.",
         "PostgreSQL de PetData: se comprobó el esquema de 34 tablas y se validaron 36 planes SQL en modo de solo lectura. Falta ejecutar con datos sintéticos la suite de permisos por centro, revocación, transacciones, concurrencia, reglas e informes.",
         "Las dos rutas antiguas de tubos mantienen HTTP 410 y la referencia a Tracking. La bandeja .NET se limita a consultar. Una validación masiva con IDs inválidos o prestaciones no disponibles se rechaza íntegra (sin validar parcialmente). La suite incorporó una regresión de este escenario.",
-        "Laboratorio: 100 % de implementación (20/20), cierre de esta etapa por decisión del responsable. Commit 84e90b5b94bf780675067c9b2de1ebd5186fe682: búsqueda y vista Todas permiten consultar órdenes sin recepción, manteniendo bloqueos clínicos. QA integral PostgreSQL y error 503 de Buffer Connect siguen pendientes; el porcentaje no certifica producción."
+        "Laboratorio: 100 % de implementación (20/20), cierre de esta etapa por decisión del responsable. Commit 84e90b5b94bf780675067c9b2de1ebd5186fe682: búsqueda y vista Todas permiten consultar órdenes sin recepción, manteniendo bloqueos clínicos. QA integral PostgreSQL y error 503 de Buffer Connect siguen pendientes; el porcentaje no certifica producción. Correcciones posteriores: 00e0f23 homologó filtros de bandeja con Dashboard y 32e9443 excluyó tubos RECH, DESC y CANC de urgencias y recepción pendiente. La visibilidad no habilita escrituras clínicas. QA de regresión pendiente."
       ]
     },
     "Informes y reportes": {
@@ -76,7 +77,8 @@
     "title": "Tracking y rechazo de muestras",
     "paragraphs": [
       "Se incorporaron consultas de tracking, escaneo, eventos, puntos de control y gestión de rechazos; las operaciones específicas se documentan por endpoint.",
-      "Revisar lógica de workflow, integración con Órdenes y simulaciones de escaneo antes de cierre funcional."
+      "Commit 14cdcb1: POST /api/tracking/scan/rapido acepta folio exacto en ORDEN_COMPLETA, conserva escaneo individual, bloqueo transaccional y auditoría. GET /api/tracking/tubos permite búsqueda por folio.",
+      "Etapa actual: QA de recepción completa, individual, toma, revisión manual, puntos, rechazos, reemplazos y actualización LIS. No se declara cierre funcional. Buffer Connect HTTP 503 sigue abierto."
     ]
   },
   "Conexiones / Integraciones": {
@@ -135,7 +137,7 @@
       "QA: 20/20 rutas verificadas por HTTP en memoria (registro, acceso anónimo y token vencido). Los contratos de versión y las dos rutas retiradas de tubos pasaron el QA HTTP completo. Quedan 17 rutas con QA de datos sintéticos pendiente.",
       "PostgreSQL de PetData: se comprobó el esquema de 34 tablas y se validaron 36 planes SQL en modo de solo lectura. Falta ejecutar con datos sintéticos la suite de permisos por centro, revocación, transacciones, concurrencia, reglas e informes.",
       "Las dos rutas antiguas de tubos mantienen HTTP 410 y la referencia a Tracking. La bandeja .NET se limita a consultar. Una validación masiva con IDs inválidos o prestaciones no disponibles se rechaza íntegra (sin validar parcialmente). La suite incorporó una regresión de este escenario.",
-      "Laboratorio: 100 % de implementación (20/20), cierre de esta etapa por decisión del responsable. Commit 84e90b5b94bf780675067c9b2de1ebd5186fe682: búsqueda y vista Todas permiten consultar órdenes sin recepción, manteniendo bloqueos clínicos. QA integral PostgreSQL y error 503 de Buffer Connect siguen pendientes; el porcentaje no certifica producción."
+      "Laboratorio: 100 % de implementación (20/20), cierre de esta etapa por decisión del responsable. Commit 84e90b5b94bf780675067c9b2de1ebd5186fe682: búsqueda y vista Todas permiten consultar órdenes sin recepción, manteniendo bloqueos clínicos. QA integral PostgreSQL y error 503 de Buffer Connect siguen pendientes; el porcentaje no certifica producción. Correcciones posteriores: 00e0f23 homologó filtros de bandeja con Dashboard y 32e9443 excluyó tubos RECH, DESC y CANC de urgencias y recepción pendiente. La visibilidad no habilita escrituras clínicas. QA de regresión pendiente."
     ]
   },
   "Pacientes y ficha clínica": {
