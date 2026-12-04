@@ -71,7 +71,7 @@
     "paragraphs": [
       "Se registraron CRUD y transiciones de órdenes, folios, pruebas, publicación, bandejas, histórico y rechazos. Hay un PATCH de estado de tubo que aún devuelve una respuesta provisional: no lo marcamos como terminado.",
       "Commit PetData 29693b7: nueve rutas administrativas incorporadas. 45/48 contratos con implementación declarada, tres parcialmente implementados (POST/PUT genéricos y reactivación, pendientes de paridad). El 410 de estado de tubo es contrato retirado deliberadamente, no un faltante. Los dos GET de motivos y el listado con barra final son equivalencias de ruta.",
-      "QA de compilación, permisos, transacciones y PostgreSQL pendiente; no declarar cierre clínico. No se modificó el frontend de PetData."
+      "Commit 306817a: creación, edición y reactivación incorporan comprobación de grupos de laboratorio y grupos de catálogo mediante el snapshot de prestaciones. Falta identificar la relación real de seccion_id: el esquema versionado no contiene tabla de secciones ni FK. Se mantienen 45/48 hasta cerrar esta compatibilidad. QA de compilación, permisos, transacciones y PostgreSQL pendiente; no declarar cierre clínico. No se modificó el frontend de PetData."
     ]
   },
   "Tracking / Trazabilidad": {
