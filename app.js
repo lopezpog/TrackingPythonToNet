@@ -71,7 +71,7 @@
     "paragraphs": [
       "Se registraron CRUD y transiciones de órdenes, folios, pruebas, publicación, bandejas, histórico y rechazos. El PATCH de estado físico de tubo devuelve HTTP 410 deliberadamente, igual que Flask; la operación pertenece a Tracking.",
       "Commit PetData 29693b7: nueve rutas administrativas incorporadas. 45/48 contratos con implementación declarada, tres parcialmente implementados (POST/PUT genéricos y reactivación, pendientes de paridad). El 410 de estado de tubo es contrato retirado deliberadamente, no un faltante. Los dos GET de motivos y el listado con barra final son equivalencias de ruta.",
-      "Commit 306817a: creación, edición y reactivación incorporan comprobación de grupos de laboratorio y grupos de catálogo mediante el snapshot de prestaciones. Investigación de secciones RESUELTA: las tres consultas en datalab confirman dos rechazos activos de tubo y cero registros con seccion_id; no existe modelo clínico de secciones identificado. Commit bc85335 conserva el campo histórico y define HTTP 422 SECCION_NO_SOPORTADA para escrituras de sección. 48/48 rutas registradas o con respuesta de compatibilidad; 45/48 contratos completos según el criterio de paridad vigente. Los tres contratos administrativos requieren QA y presentan diferencias deliberadas respecto de Flask. QA de compilación, permisos, transacciones y PostgreSQL pendiente; no declarar cierre clínico. No se modificó el frontend de PetData."
+      "Commit 306817a: creación, edición y reactivación incorporan comprobación de grupos de laboratorio y grupos de catálogo mediante el snapshot de prestaciones. Investigación de secciones RESUELTA: las tres consultas en datalab confirman dos rechazos activos de tubo y cero registros con seccion_id; no existe modelo clínico de secciones identificado. Commit bc85335 conserva el campo histórico y define HTTP 422 SECCION_NO_SOPORTADA para escrituras de sección. Commit ba0c5fd: 48/48 contratos con implementación o respuesta de compatibilidad definida, 100% de cobertura de código del alcance operativo. Los tres contratos administrativos verifican el alcance clínico y recalculan el resumen en la transacción. Se mantiene QA pendiente y diferencias deliberadas respecto de Flask; no implica certificación funcional. QA de compilación, permisos, transacciones y PostgreSQL pendiente; no declarar cierre clínico. No se modificó el frontend de PetData."
     ]
   },
   "Tracking / Trazabilidad": {
@@ -309,13 +309,13 @@
   }
 
   function migrarOrdenesPublicado(estado) {
-    if ((estado.ordenesPublicacionVersion || 0) >= 1) return estado;
+    if ((estado.ordenesPublicacionVersion || 0) >= 2) return estado;
     const grupo = DATA.groups.find(g => g.name === "Órdenes y rechazos");
-    const pendientes = new Set(["ep-139","ep-140","ep-142"]);
+    const pendientes = new Set();
     if (grupo) grupo.subgroups.forEach(sub => sub.endpoints.forEach(ep => {
       estado.done[ep.id] = !pendientes.has(ep.id);
     }));
-    estado.ordenesPublicacionVersion = 1;
+    estado.ordenesPublicacionVersion = 2;
     try { localStorage.setItem(KEY, JSON.stringify(estado)); } catch {}
     return estado;
   }
