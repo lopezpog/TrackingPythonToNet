@@ -69,9 +69,9 @@
   "Órdenes y rechazos": {
     "title": "Nueva implementación transaccional de Órdenes y rechazos",
     "paragraphs": [
-      "Se registraron CRUD y transiciones de órdenes, folios, pruebas, publicación, bandejas, histórico y rechazos. Hay un PATCH de estado de tubo que aún devuelve una respuesta provisional: no lo marcamos como terminado.",
+      "Se registraron CRUD y transiciones de órdenes, folios, pruebas, publicación, bandejas, histórico y rechazos. El PATCH de estado físico de tubo devuelve HTTP 410 deliberadamente, igual que Flask; la operación pertenece a Tracking.",
       "Commit PetData 29693b7: nueve rutas administrativas incorporadas. 45/48 contratos con implementación declarada, tres parcialmente implementados (POST/PUT genéricos y reactivación, pendientes de paridad). El 410 de estado de tubo es contrato retirado deliberadamente, no un faltante. Los dos GET de motivos y el listado con barra final son equivalencias de ruta.",
-      "Commit 306817a: creación, edición y reactivación incorporan comprobación de grupos de laboratorio y grupos de catálogo mediante el snapshot de prestaciones. Falta identificar la relación real de seccion_id: el esquema versionado no contiene tabla de secciones ni FK. Se mantienen 45/48 hasta cerrar esta compatibilidad. QA de compilación, permisos, transacciones y PostgreSQL pendiente; no declarar cierre clínico. No se modificó el frontend de PetData."
+      "Commit 306817a: creación, edición y reactivación incorporan comprobación de grupos de laboratorio y grupos de catálogo mediante el snapshot de prestaciones. Investigación de secciones RESUELTA: las tres consultas en datalab confirman dos rechazos activos de tubo y cero registros con seccion_id; no existe modelo clínico de secciones identificado. Commit bc85335 conserva el campo histórico y define HTTP 422 SECCION_NO_SOPORTADA para escrituras de sección. 48/48 rutas registradas o con respuesta de compatibilidad; 45/48 contratos completos según el criterio de paridad vigente. Los tres contratos administrativos requieren QA y presentan diferencias deliberadas respecto de Flask. QA de compilación, permisos, transacciones y PostgreSQL pendiente; no declarar cierre clínico. No se modificó el frontend de PetData."
     ]
   },
   "Tracking / Trazabilidad": {
