@@ -31,7 +31,7 @@
     "Pacientes y ficha clínica": {
       title: "Pacientes y ficha clínica · migración .NET",
       paragraphs: [
-        "23/46 rutas registradas: 6 endpoints de /api/pacientes y 17 de /api/fichaclinica. Los endpoints de /api/ficha (ficha de orden), tutores y vacunas mantienen seguimiento independiente.",
+        "46/46 contratos registrados: pacientes 6, tutores 6, vacunas 6, ficha de orden 11 y ficha de paciente 17.",
         "La ficha clínica usa el centro del JWT, el correlativo PostgreSQL y transacciones para crear, editar y cambiar estado.",
         "Cobertura de implementación; falta completar QA en Visual Studio y PostgreSQL para certificar paridad funcional."
       ]
@@ -79,7 +79,7 @@
     "paragraphs": [
       "Se incorporaron consultas de tracking, escaneo, eventos, puntos de control y gestión de rechazos; las operaciones específicas se documentan por endpoint.",
       "Commit 14cdcb1: POST /api/tracking/scan/rapido acepta folio exacto en ORDEN_COMPLETA, conserva escaneo individual, bloqueo transaccional y auditoría. GET /api/tracking/tubos permite búsqueda por folio.",
-      "Etapa actual: QA de recepción completa, individual, toma, revisión manual, puntos, rechazos, reemplazos y actualización LIS. No se declara cierre funcional. Buffer Connect HTTP 503 sigue abierto."
+      "Commit c6d29af: 19/19 contratos registrados; PUT y PATCH de puntos de control explícitos y actualización parcial de configuración corregida. QA de recepción, puntos y rechazos pendiente. No se declara cierre funcional. Buffer Connect HTTP 503 sigue abierto."
     ]
   },
   "Conexiones / Integraciones": {
@@ -144,7 +144,7 @@
   "Pacientes y ficha clínica": {
     "title": "Pacientes y ficha clínica",
     "paragraphs": [
-      "Se conservan 23 rutas de Pacientes y Ficha Clínica y se añadieron lecturas de ficha de orden y reorganización de configuración.",
+      "Commit c6d29af: 46/46 contratos registrados, incluyendo tutores, vacunas y ficha de orden; autorización reforzada.",
       "Cobertura de código, falta certificación de flujo paciente → ficha → orden."
     ]
   },
@@ -320,10 +320,22 @@
     return estado;
   }
 
+  function migrarPacientesTrackingPublicado(estado) {
+    if ((estado.pacientesTrackingPublicacionVersion || 0) >= 1) return estado;
+    for (const nombre of ["Pacientes y ficha clínica", "Tracking / Trazabilidad"]) {
+      const grupo = DATA.groups.find(g => g.name === nombre);
+      if (!grupo) continue;
+      grupo.subgroups.forEach(sub => sub.endpoints.forEach(ep => { estado.done[ep.id] = true; }));
+    }
+    estado.pacientesTrackingPublicacionVersion = 1;
+    try { localStorage.setItem(KEY, JSON.stringify(estado)); } catch {}
+    return estado;
+  }
+
   function loadSavedState() {
     const migrarPublicaciones = estado =>
-      migrarOrdenesPublicado(migrarLaboratorioPublicado(migrarAvanceDiciembre(migrarCoberturaModulos(migrarSistemaPublicado(
-        migrarDashboardPublicado(migrarAgendaPublicada(estado)))))));
+      migrarPacientesTrackingPublicado(migrarOrdenesPublicado(migrarLaboratorioPublicado(migrarAvanceDiciembre(migrarCoberturaModulos(migrarSistemaPublicado(
+        migrarDashboardPublicado(migrarAgendaPublicada(estado))))))));
     try {
       const raw = localStorage.getItem(KEY);
       if (!raw) return migrarPublicaciones(defaultState());
