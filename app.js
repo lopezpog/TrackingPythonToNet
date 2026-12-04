@@ -199,11 +199,11 @@
     return button;
   }
 
-  // Cobertura publicada: 47 rutas de Agenda tienen handlers registrados en .NET.
-  // Las tres rutas de recepcion (ep-55, ep-56 y ep-58) no estan implementadas.
+  // Cobertura publicada: 50 rutas de Agenda tienen handlers registrados en .NET.
+  // Recepcion ep-55, ep-56 y ep-58 incorporada en a0bd299.
   // CHECK = implementacion declarada; NO certifica paridad funcional ni QA.
   const AGENDA_RECEPCION_PENDIENTE = new Set();
-  const AGENDA_PUBLICACION_VERSION = 2;
+  const AGENDA_PUBLICACION_VERSION = 3;
   const DASHBOARD_PUBLICACION_VERSION = 2;
   // System Config: solo las dos rutas ejercitadas por el QA del usuario.
   const SISTEMA_QA_BASICO_IDS = ["ep-498", "ep-500"];
