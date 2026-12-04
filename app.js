@@ -70,7 +70,8 @@
     "title": "Nueva implementación transaccional de Órdenes y rechazos",
     "paragraphs": [
       "Se registraron CRUD y transiciones de órdenes, folios, pruebas, publicación, bandejas, histórico y rechazos. Hay un PATCH de estado de tubo que aún devuelve una respuesta provisional: no lo marcamos como terminado.",
-      "No equivale a paridad clínica certificada: probar transacciones, folios, tubos, rechazo y permisos con PostgreSQL real."
+      "Commit PetData 29693b7: nueve rutas administrativas incorporadas. 45/48 contratos con implementación declarada, tres parcialmente implementados (POST/PUT genéricos y reactivación, pendientes de paridad). El 410 de estado de tubo es contrato retirado deliberadamente, no un faltante. Los dos GET de motivos y el listado con barra final son equivalencias de ruta.",
+      "QA de compilación, permisos, transacciones y PostgreSQL pendiente; no declarar cierre clínico. No se modificó el frontend de PetData."
     ]
   },
   "Tracking / Trazabilidad": {
@@ -307,10 +308,22 @@
     return estado;
   }
 
+  function migrarOrdenesPublicado(estado) {
+    if ((estado.ordenesPublicacionVersion || 0) >= 1) return estado;
+    const grupo = DATA.groups.find(g => g.name === "Órdenes y rechazos");
+    const pendientes = new Set(["ep-139","ep-140","ep-142"]);
+    if (grupo) grupo.subgroups.forEach(sub => sub.endpoints.forEach(ep => {
+      estado.done[ep.id] = !pendientes.has(ep.id);
+    }));
+    estado.ordenesPublicacionVersion = 1;
+    try { localStorage.setItem(KEY, JSON.stringify(estado)); } catch {}
+    return estado;
+  }
+
   function loadSavedState() {
     const migrarPublicaciones = estado =>
-      migrarLaboratorioPublicado(migrarAvanceDiciembre(migrarCoberturaModulos(migrarSistemaPublicado(
-        migrarDashboardPublicado(migrarAgendaPublicada(estado))))));
+      migrarOrdenesPublicado(migrarLaboratorioPublicado(migrarAvanceDiciembre(migrarCoberturaModulos(migrarSistemaPublicado(
+        migrarDashboardPublicado(migrarAgendaPublicada(estado)))))));
     try {
       const raw = localStorage.getItem(KEY);
       if (!raw) return migrarPublicaciones(defaultState());
