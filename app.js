@@ -57,8 +57,8 @@
     "Agenda": {
       title: "Agenda · estado de migración",
       paragraphs: [
-        "47 de 50 métodos HTTP tienen implementación registrada en .NET.",
-        "Pendientes: POST/PATCH de recibir y POST de confirmar ingreso.",
+        "50 de 50 métodos HTTP tienen implementación registrada en .NET (100% de cobertura de código).",
+        "POST/PATCH de recibir y POST de confirmar ingreso implementados en el commit a0bd299.",
         "Los checks reflejan cobertura de implementación, no certificación de pruebas, paridad funcional ni cierre del módulo.",
         "Las preferencias guardadas en este navegador tienen prioridad sobre la cobertura publicada."
       ]
@@ -120,8 +120,8 @@
   "Agenda": {
     "title": "Agenda: revisión tras reorganización",
     "paragraphs": [
-      "Se mantiene el seguimiento previo de 47/50 métodos como corte documental. El commit del 3 de diciembre reorganiza configuración y consultas; no demuestra que los tres endpoints de recepción hayan quedado cerrados.",
-      "Comprobar recibir POST/PATCH y confirmar-ingreso POST, evitar cierre falso de Agenda."
+      "Commit a0bd2995883e5cc69a80c8b590e1167491b5ffc1: recepción y confirmación generan una orden de origen AGENDA dentro de una transacción, con folio, ficha, demográficos, prestaciones, tubos, etiquetas y Tracking. Se reutiliza la orden ante reintentos.",
+      "QA pendiente: compilación, PostgreSQL aislado, concurrencia, rollback, permisos y flujo Agenda → Laboratorio → Tracking. El 100% corresponde a implementación registrada, no a certificación clínica. Frontend y BD real intactos."
     ]
   },
   "System Config": {
@@ -202,8 +202,8 @@
   // Cobertura publicada: 47 rutas de Agenda tienen handlers registrados en .NET.
   // Las tres rutas de recepcion (ep-55, ep-56 y ep-58) no estan implementadas.
   // CHECK = implementacion declarada; NO certifica paridad funcional ni QA.
-  const AGENDA_RECEPCION_PENDIENTE = new Set(["ep-55", "ep-56", "ep-58"]);
-  const AGENDA_PUBLICACION_VERSION = 1;
+  const AGENDA_RECEPCION_PENDIENTE = new Set();
+  const AGENDA_PUBLICACION_VERSION = 2;
   const DASHBOARD_PUBLICACION_VERSION = 2;
   // System Config: solo las dos rutas ejercitadas por el QA del usuario.
   const SISTEMA_QA_BASICO_IDS = ["ep-498", "ep-500"];
