@@ -51,4 +51,12 @@ Se comparó la rama `codex/backend-dotnet-0.0.1` en el commit `15c1db522825c244e
 
 Los nuevos checks publicados se aplican por defecto a navegadores nuevos. En navegadores con datos guardados, se mantienen las decisiones previas de cada checkbox. Para ver un estado limpio actualizado, usar un perfil nuevo o exportar el estado anterior antes de reiniciarlo voluntariamente. La página no se conecta automáticamente a GitHub ni ejecuta QA.
 
+### Publicación de Conexiones / Integraciones
+
+El grupo se publica con **82/82 contratos registrados y 13 subgrupos**. Fuente PetData: `8a1dc34a7b649ee4f17ee94e7041c7e8dd3f0671`, rama `codex/backend-dotnet-0.0.1`. La nota del módulo diferencia la cobertura HTTP, las pruebas de PostgreSQL/TCP y la homologación de equipos.
+
+Esta publicación aplica una migración versionada exclusivamente a los 82 checks de Conexiones, también para navegadores que conservan el estado anterior de 17/82. Se ejecuta una vez mediante `conexionesPublicacionVersion=1`. Después de esa actualización, se respetan las decisiones manuales posteriores. No se cambian los identificadores ni el inventario histórico de 504 contratos.
+
+La evidencia reproducible se encuentra en `Backend .net/docs/CONEXIONES_INTEGRACIONES_QA.md` y `CONEXIONES_RUNTIME_QA.md` del repositorio PetData. El 100% del grupo expresa cobertura del inventario de implementación; no certifica todos los protocolos, fabricantes o dispositivos físicos.
+
 **Importante:** este repositorio es solo seguimiento independiente. No se modificó el frontend PetData mediante esta actualización. El commit fuente de diciembre sí contiene cambios en FrontendThemeUpgrade realizados en PetData antes de esta revisión; no deben atribuirse a este tracker.

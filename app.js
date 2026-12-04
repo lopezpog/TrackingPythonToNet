@@ -43,7 +43,7 @@
         "QA: 20/20 rutas verificadas por HTTP en memoria (registro, acceso anónimo y token vencido). Los contratos de versión y las dos rutas retiradas de tubos pasaron el QA HTTP completo. Quedan 17 rutas con QA de datos sintéticos pendiente.",
         "PostgreSQL de PetData: se comprobó el esquema de 34 tablas y se validaron 36 planes SQL en modo de solo lectura. Falta ejecutar con datos sintéticos la suite de permisos por centro, revocación, transacciones, concurrencia, reglas e informes.",
         "Las dos rutas antiguas de tubos mantienen HTTP 410 y la referencia a Tracking. La bandeja .NET se limita a consultar. Una validación masiva con IDs inválidos o prestaciones no disponibles se rechaza íntegra (sin validar parcialmente). La suite incorporó una regresión de este escenario.",
-        "Laboratorio: 100 % de implementación (20/20), cierre de esta etapa por decisión del responsable. Commit 84e90b5b94bf780675067c9b2de1ebd5186fe682: búsqueda y vista Todas permiten consultar órdenes sin recepción, manteniendo bloqueos clínicos. QA integral PostgreSQL y error 503 de Buffer Connect siguen pendientes; el porcentaje no certifica producción. Correcciones posteriores: 00e0f23 homologó filtros de bandeja con Dashboard y 32e9443 excluyó tubos RECH, DESC y CANC de urgencias y recepción pendiente. La visibilidad no habilita escrituras clínicas. QA de regresión pendiente."
+        "Laboratorio: 100 % de implementación (20/20), cierre de esta etapa por decisión del responsable. Commit 84e90b5b94bf780675067c9b2de1ebd5186fe682: búsqueda y vista Todas permiten consultar órdenes sin recepción, manteniendo bloqueos clínicos. QA integral de Laboratorio con PostgreSQL sigue pendiente; los errores SQL de retención/listado de Buffer Connect se corrigieron y se prueban en el bloque Conexiones. El porcentaje no certifica producción. Correcciones posteriores: 00e0f23 homologó filtros de bandeja con Dashboard y 32e9443 excluyó tubos RECH, DESC y CANC de urgencias y recepción pendiente. La visibilidad no habilita escrituras clínicas. QA de regresión pendiente."
       ]
     },
     "Informes y reportes": {
@@ -79,14 +79,16 @@
     "paragraphs": [
       "Se incorporaron consultas de tracking, escaneo, eventos, puntos de control y gestión de rechazos; las operaciones específicas se documentan por endpoint.",
       "Commit 14cdcb1: POST /api/tracking/scan/rapido acepta folio exacto en ORDEN_COMPLETA, conserva escaneo individual, bloqueo transaccional y auditoría. GET /api/tracking/tubos permite búsqueda por folio.",
-      "Commit c6d29af: 19/19 contratos registrados; PUT y PATCH de puntos de control explícitos y actualización parcial de configuración corregida. QA de recepción, puntos y rechazos pendiente. No se declara cierre funcional. Buffer Connect HTTP 503 sigue abierto."
+      "Commit c6d29af: 19/19 contratos registrados; PUT y PATCH de puntos de control explícitos y actualización parcial de configuración corregida. QA de recepción, puntos y rechazos pendiente. No se declara cierre funcional. Las causas SQL del 503 de retención/listado de Buffer Connect se corrigieron en el bloque Conexiones y cuentan con prueba en PostgreSQL aislado; no se ha verificado un despliegue operativo."
     ]
   },
   "Conexiones / Integraciones": {
-    "title": "HOST y flujos de integración",
+    "title": "Conexiones · 82 contratos y QA de integración",
     "paragraphs": [
-      "Se incorporaron módulos de HOST, configuraciones, mapeos, demográficos, bandeja de integración, formato de mensajes y runtime en Configuracion/Automatizacion/Hosts.",
-      "La presencia del código no prueba integración funcional con analizadores, ACK/NAK, retención, drivers ni todos los protocolos."
+      "82/82 contratos HTTP registrados una sola vez, 13 subgrupos: 100% del inventario de implementación .NET. Commit PetData 8a1dc34a7b649ee4f17ee94e7041c7e8dd3f0671. Los checks publicados se actualizan una vez en este navegador; las ediciones posteriores se conservan.",
+      "Drivers: registro de nodos, artefactos verificados, claim/lease, heartbeat, comandos, eventos y resultados. Ingesta con RAW durable, idempotencia, homologaciones, políticas clínicas, reglas y rollback. HOST conecta TCP/MLLP con el motor clínico .NET; las correcciones de resultados validados vuelven a validación.",
+      "QA: 82 rutas, 164 rechazos de acceso sin credenciales o con token vencido y 145 comprobaciones de protocolo. Suite completa: 407 comprobaciones, 136 solicitudes HTTP funcionales y 82/82 contratos con respuesta exitosa contra PostgreSQL; incluye 31 comprobaciones de HOST clínico y 49 de transporte, leases y retención. Compilación Release: 0 advertencias y 0 errores. Se corrigieron errores SQL de retención y listado de Buffer Connect, reproceso real y reenvío manual con historial intacto.",
+      "Runtime disponible: HL7 por TCP/MLLP, ASTM por TCP y archivos. FHIR cubre sobre JSON y archivo, sin servidor REST FHIR completo. SERIAL, SFTP y TLS de sockets requieren implementación adicional; consultas y particularidades de cada fabricante requieren homologación. Las pruebas sintéticas no certifican un equipo físico. Ver Backend .net/docs/CONEXIONES_INTEGRACIONES_QA.md y CONEXIONES_RUNTIME_QA.md."
     ]
   },
   "Etiquetado / Impresión": {
@@ -138,7 +140,7 @@
       "QA: 20/20 rutas verificadas por HTTP en memoria (registro, acceso anónimo y token vencido). Los contratos de versión y las dos rutas retiradas de tubos pasaron el QA HTTP completo. Quedan 17 rutas con QA de datos sintéticos pendiente.",
       "PostgreSQL de PetData: se comprobó el esquema de 34 tablas y se validaron 36 planes SQL en modo de solo lectura. Falta ejecutar con datos sintéticos la suite de permisos por centro, revocación, transacciones, concurrencia, reglas e informes.",
       "Las dos rutas antiguas de tubos mantienen HTTP 410 y la referencia a Tracking. La bandeja .NET se limita a consultar. Una validación masiva con IDs inválidos o prestaciones no disponibles se rechaza íntegra (sin validar parcialmente). La suite incorporó una regresión de este escenario.",
-      "Laboratorio: 100 % de implementación (20/20), cierre de esta etapa por decisión del responsable. Commit 84e90b5b94bf780675067c9b2de1ebd5186fe682: búsqueda y vista Todas permiten consultar órdenes sin recepción, manteniendo bloqueos clínicos. QA integral PostgreSQL y error 503 de Buffer Connect siguen pendientes; el porcentaje no certifica producción. Correcciones posteriores: 00e0f23 homologó filtros de bandeja con Dashboard y 32e9443 excluyó tubos RECH, DESC y CANC de urgencias y recepción pendiente. La visibilidad no habilita escrituras clínicas. QA de regresión pendiente."
+      "Laboratorio: 100 % de implementación (20/20), cierre de esta etapa por decisión del responsable. Commit 84e90b5b94bf780675067c9b2de1ebd5186fe682: búsqueda y vista Todas permiten consultar órdenes sin recepción, manteniendo bloqueos clínicos. QA integral de Laboratorio con PostgreSQL sigue pendiente; los errores SQL de retención/listado de Buffer Connect se corrigieron y se prueban en el bloque Conexiones. El porcentaje no certifica producción. Correcciones posteriores: 00e0f23 homologó filtros de bandeja con Dashboard y 32e9443 excluyó tubos RECH, DESC y CANC de urgencias y recepción pendiente. La visibilidad no habilita escrituras clínicas. QA de regresión pendiente."
     ]
   },
   "Pacientes y ficha clínica": {
@@ -353,10 +355,20 @@
     return estado;
   }
 
+  function migrarConexionesPublicado(estado) {
+    if ((estado.conexionesPublicacionVersion || 0) >= 1) return estado;
+    const grupo = DATA.groups.find(g => g.name === "Conexiones / Integraciones");
+    if (grupo) grupo.subgroups.forEach(sub => sub.endpoints.forEach(ep => { estado.done[ep.id] = true; }));
+    estado.conexionesPublicacionVersion = 1;
+    try { localStorage.setItem(KEY, JSON.stringify(estado)); } catch {}
+    return estado;
+  }
+
   function loadSavedState() {
-    const migrarPublicaciones = estado =>
+    const migrarPublicacionesPrevias = estado =>
       migrarEtiquetadoPublicado(migrarConfiguracionPublicada(migrarPacientesTrackingPublicado(migrarOrdenesPublicado(migrarLaboratorioPublicado(migrarAvanceDiciembre(migrarCoberturaModulos(migrarSistemaPublicado(
         migrarDashboardPublicado(migrarAgendaPublicada(estado))))))))));
+    const migrarPublicaciones = estado => migrarConexionesPublicado(migrarPublicacionesPrevias(estado));
     try {
       const raw = localStorage.getItem(KEY);
       if (!raw) return migrarPublicaciones(defaultState());
